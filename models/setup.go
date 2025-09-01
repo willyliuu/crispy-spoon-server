@@ -14,7 +14,6 @@ var DB *gorm.DB
 
 func ConnectDatabase() {
 	err := godotenv.Load(".env")
-
 	if err != nil {
 		log.Fatalf("Error loading .env file")
 	}
@@ -28,13 +27,11 @@ func ConnectDatabase() {
 	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable TimeZone=Asia/Shanghai", DbHost, DbUser, DbPassword, DbName, DbPort)
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
-
 	if err != nil {
 		panic("Failed to connect to database!")
 	}
 
-	err = db.AutoMigrate(&Book{}, &User{})
-
+	err = db.AutoMigrate(&Book{}, &User{}, &Video{}, &Transcript{})
 	if err != nil {
 		return
 	}

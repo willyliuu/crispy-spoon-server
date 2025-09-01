@@ -70,7 +70,7 @@ func (user *User) SaveUser() (*User, error) {
 	return user, nil
 }
 
-func (user *User) BeforeSave() error {
+func (user *User) HashPassword() error {
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return err
