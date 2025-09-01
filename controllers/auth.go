@@ -67,7 +67,7 @@ func Register(c *gin.Context) {
 
 	user := models.User{Username: input.Username, Password: input.Password}
 
-	err := user.BeforeSave()
+	err := user.HashPassword()
 
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})

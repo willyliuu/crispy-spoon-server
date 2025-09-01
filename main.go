@@ -28,5 +28,13 @@ func main() {
 	user.Use(middlewares.JwtAuthMiddleware())
 	user.GET("/", controllers.CurrentUser)
 
+	transcript := r.Group("/transcripts")
+
+	transcript.POST("/", controllers.CreateTranscript)
+
+	video := r.Group("/videos")
+
+	video.GET("/:youtube_id/transcript", controllers.GetVideoTranscriptByYouTubeID)
+
 	r.Run() // listen and serve on 0.0.0.0:8080
 }
